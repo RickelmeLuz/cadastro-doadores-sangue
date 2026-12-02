@@ -1,0 +1,21 @@
+{% extends 'doador/base_doador.html' %}
+{% block titulo %}Campanhas disponíveis | ConectaVida{% endblock %}
+{% block painel %}
+
+<section class="cabecalho-pagina">
+    <div>
+        <span class="identificador-pagina">Campanhas</span>
+        <h1>Campanhas disponíveis</h1>
+        <p>Escolha uma campanha e inscreva-se.</p>
+    </div>
+</section>
+
+<div class="grade-cartoes">
+    {% for campanha in campanhas %}
+    {% include 'componentes/campanha_card.html' %}
+    {% else %}
+    <p class="texto-secundario">Nenhuma campanha disponível no momento.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

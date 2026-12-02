@@ -1,0 +1,64 @@
+{% extends 'doador/base_doador.html' %}
+{% from 'componentes/status.html' import status_doacao %}
+{% block titulo %}Minhas doações | ConectaVida{% endblock %}
+{% block painel %}
+
+<section class="cabecalho-pagina">
+    <div>
+        <span class="identificador-pagina">Histórico</span>
+        <h1>Minhas doações</h1>
+        <p>Acompanhe suas doações e a próxima data estimada.</p>
+    </div>
+</section>
+
+<div class="resumo-grade">
+    <div class="metrica">
+        <span class="metrica-rotulo">Doações concluídas</span>
+        <span class="metrica-valor">{{ total_doacoes }}</span>
+    </div>
+    
+    <div class="metrica">
+        <span class="metrica-rotulo">Última doação</span>
+        <span class="metrica-valor">{{ elegibilidade.ultima_doacao|data_br }}</span>
+    </div>
+    <div class="metrica">
+        <span class="metrica-rotulo">Próxima data estimada</span>
+        <span class="metrica-valor">
+            {% if elegibilidade.pode_doar %}Já pode doar{% else %}{{ elegibilidade.proxima_data|data_br }}{% endif %}
+        </span>
+    </div>
+</div>
+
+<section class="cartao">
+    {% if doacoes %}
+    <div class="tabela-responsiva">
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Local de coleta</th>
+                    <th>Campanha</th>
+                    <th>Situação</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doacao in doacoes %}
+                <tr>
+                    <td>{{ doacao.data_doacao|data_br }}</td>
+                    <td>{{ doacao.ponto_coleta }}</td>
+                    <td>{{ doacao.campanha or '—' }}</td>
+                    <td>{{ status_doacao(doacao.status) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="estado-vazio">
+        <p>Você ainda não tem doações registradas.</p>
+    </div>
+    {% endif %}
+    <p class="ajuda">A aptidão definitiva para a doação depende da triagem realizada pelo serviço de saúde.</p>
+</section>
+
+{% endblock %}

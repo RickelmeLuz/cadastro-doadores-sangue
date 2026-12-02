@@ -1,18 +1,18 @@
 {% extends 'base.html' %}
-{% block titulo %}Início | DoaSangue{% endblock %}
+{% block titulo %}Início | ConectaVida{% endblock %}
 {% block conteudo %}
 
 <section class="hero">
     <div class="hero-texto">
         <span class="etiqueta destaque">Cadastro e acompanhamento de doadores</span>
-        <h1><span class="hero-destaque">Doe</span> sangue.<br>Compartilhe vida.</h1>
+        <h1><span class="hero-destaque">Doe</span> Sangue.<br>Compartilhe vida.</h1>
         <p class="hero-subtitulo">
             Faça seu cadastro, acompanhe seu histórico e sua próxima data estimada,
             conheça campanhas e encontre locais de coleta, tudo em um só lugar.
         </p>
         <div class="hero-botoes">
             <a class="botao primario" href="{{ url_for('site.autocadastro') }}">Quero me cadastrar</a>
-            <a class="botao secundario" href="{{ url_for('login') }}">Entrar</a>
+            <a class="botao secundario" href="{{ url_for('site.doador_login') }}">Entrar</a>
         </div>
     </div>
     <div class="hero-visual">
@@ -65,7 +65,7 @@
     </div>
     <div class="grade-cartoes">
         <article class="cartao">
-            <h3 class="titulo-card">Autocadastro</h3>
+            <h3 class="titulo-card">Cadastre-se</h3>
             <p class="texto-secundario">
                 Você mesmo cria seu cadastro com nome, CPF, contato e consentimento para o tratamento dos dados,
                 e depois acompanha tudo pelo seu painel.

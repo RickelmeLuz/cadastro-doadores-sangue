@@ -1,0 +1,43 @@
+{% extends 'doador/base_doador.html' %}
+{% from 'componentes/status.html' import status_voucher %}
+{% block titulo %}Meus vouchers | ConectaVida{% endblock %}
+{% block painel %}
+
+<section class="cabecalho-pagina">
+    <div>
+        <span class="identificador-pagina">Benefícios</span>
+        <h1>Meus vouchers</h1>
+        <p>Vouchers emitidos depois de uma doação concluída em campanha com parceiro.</p>
+    </div>
+</section>
+
+<div class="alerta aviso">
+    A emissão, entrega, validade e utilização de eventual benefício são de responsabilidade do
+    estabelecimento parceiro e do local de coleta participante.
+</div>
+
+<div class="grade-cartoes">
+    {% for voucher in vouchers %}
+    <article class="cartao voucher">
+        <div class="card-topo">
+            <span class="etiqueta destaque">Voucher</span>
+            {{ status_voucher(voucher.status) }}
+        </div>
+        <p class="codigo-voucher">{{ voucher.codigo }}</p>
+        <h3 class="titulo-card">{{ voucher.estabelecimento }}</h3>
+        <p class="texto-secundario">{{ voucher.beneficio }}</p>
+        <ul class="lista-dados">
+            <li><strong>Campanha:</strong> {{ voucher.campanha }}</li>
+            <li><strong>Emitido em:</strong> {{ voucher.emitido_em }}</li>
+            <li><strong>Válido até:</strong> {{ voucher.valido_ate }}</li>
+            <li><strong>Resgatado em:</strong> {{ voucher.resgatado_em or '—' }}</li>
+        </ul>
+    </article>
+    {% else %}
+    <section class="cartao estado-vazio">
+        <p>Você ainda não tem vouchers.</p>
+    </section>
+    {% endfor %}
+</div>
+
+{% endblock %}

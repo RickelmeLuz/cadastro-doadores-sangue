@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block titulo %}Entrar | ConectaVida{% endblock %}
+{% block conteudo %}
+<section class="cartao login-caixa">
+    <img class="login-mascote" src="{{ url_for('static', filename='img/gotinha.svg') }}" alt="" width="72" height="84">
+    <h1>Acesso do doador</h1>
+    <p>Entre para ver seu perfil, doações e campanhas.</p>
+
+    <div class="alerta aviso">
+        <strong>Acesso de demonstração:</strong><br>
+        E-mail: {{ demo_email }}<br>
+        Senha: {{ demo_senha }}
+    </div>
+
+    <form method="post">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+        <button class="botao primario" type="submit">Entrar</button>
+    </form>
+
+    <div class="login-links">
+        <a href="{{ url_for('site.autocadastro') }}">Criar cadastro</a>
+        <details class="esqueci-senha">
+            <summary>Esqueci minha senha</summary>
+            <p>A recuperação de senha ainda não está disponível.</p>
+        </details>
+        <p><a href="{{ url_for('login') }}">Sou administrador</a></p>
+    </div>
+</section>
+{% endblock %}

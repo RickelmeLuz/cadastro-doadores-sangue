@@ -1,0 +1,65 @@
+{% extends 'doador/base_doador.html' %}
+{% block titulo %}Painel do doador | ConectaVida{% endblock %}
+{% block painel %}
+
+<section class="cabecalho-pagina">
+    <div>
+        <span class="identificador-pagina">Painel</span>
+        <h1>Olá, {{ doador.nome.split(' ')[0] }}!</h1>
+        <p>Veja um resumo do seu histórico e das próximas oportunidades de doar.</p>
+    </div>
+</section>
+
+<div class="resumo-grade">
+    <div class="metrica">
+        <span class="metrica-rotulo">Tipo sanguíneo</span>
+        <span class="metrica-valor">{{ doador.tipo_sanguineo or 'A confirmar' }}</span>
+        {% if not doador.tipo_sanguineo %}
+        <span class="texto-secundario">Será confirmado no local de coleta.</span>
+        {% endif %}
+    </div>
+    <div class="metrica">
+        <span class="metrica-rotulo">Doações concluídas</span>
+        <span class="metrica-valor">{{ total_doacoes }}</span>
+    </div>
+    <div class="metrica">
+        <span class="metrica-rotulo">Campanhas inscritas</span>
+        <span class="metrica-valor">{{ total_inscricoes }}</span>
+    </div>
+    <div class="metrica">
+        <span class="metrica-rotulo">Vouchers disponíveis</span>
+        <span class="metrica-valor">{{ total_vouchers }}</span>
+    </div>
+</div>
+
+<section class="cartao">
+    <h2 class="titulo-card">Elegibilidade para doar</h2>
+    {% if elegibilidade.pode_doar %}
+    <p><span class="status status-sucesso">Apto para nova doação (estimativa)</span></p>
+    <p>Pelo seu histórico, o intervalo mínimo entre doações já passou.</p>
+    {% else %}
+    <p><span class="status status-alerta">Aguardando o intervalo mínimo</span></p>
+    <p>
+        Próxima data estimada: <strong>{{ elegibilidade.proxima_data|data_br }}</strong>
+        (faltam {{ elegibilidade.dias_restantes }} dias).
+    </p>
+    {% endif %}
+    <p class="ajuda">A aptidão definitiva para a doação depende da triagem realizada pelo serviço de saúde.</p>
+</section>
+
+<section class="secao">
+    <div class="cabecalho-pagina">
+        <div>
+            <span class="identificador-pagina">Perto de você</span>
+            <h2>Locais mais próximos</h2>
+        </div>
+        <a href="{{ url_for('site.doador_locais') }}">Ver todos →</a>
+    </div>
+    <div class="grade-cartoes">
+        {% for local in locais_proximos %}
+        {% include 'componentes/local_card.html' %}
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% from 'componentes/status.html' import status_campanha %}
+{% block titulo %}Campanhas | Administração{% endblock %}
+{% block conteudo %}
+
+<section class="cabecalho-pagina">
+    <div>
+        <span class="identificador-pagina">Administração</span>
+        <h1>Campanhas</h1>
+        <p>Campanhas cadastradas no sistema.</p>
+    </div>
+    <a class="botao primario" href="{{ url_for('site.admin_campanha_nova') }}">Nova campanha</a>
+</section>
+
+<section class="cartao">
+    {% if campanhas %}
+    <div class="tabela-responsiva">
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Parceiro</th>
+                    <th>Período de doação</th>
+                    <th>Benefício</th>
+                    <th>Situação</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in campanhas %}
+                <tr>
+                    <td>{{ c.titulo }}</td>
+                    <td>{{ c.parceiro }}</td>
+                    <td>{{ c.data_inicio_doacao|data_br }} a {{ c.data_fim_doacao|data_br }}</td>
+                    <td>{{ c.tipo_beneficio }}</td>
+                    <td>{{ status_campanha(c.status) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="estado-vazio">
+        <p>Nenhuma campanha cadastrada ainda.</p>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% from 'componentes/status.html' import status_local %}
+{% block titulo %}Locais de coleta | Administração{% endblock %}
+{% block conteudo %}
+
+<section class="cabecalho-pagina">
+    <div>
+        <span class="identificador-pagina">Administração</span>
+        <h1>Locais de coleta</h1>
+        <p>Pontos de coleta cadastrados no sistema.</p>
+    </div>
+    <a class="botao primario" href="{{ url_for('site.admin_local_novo') }}">Novo local</a>
+</section>
+
+<section class="cartao">
+    {% if locais %}
+    <div class="tabela-responsiva">
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Hemocentro</th>
+                    <th>Endereço</th>
+                    <th>Cidade/UF</th>
+                    <th>Situação</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for l in locais %}
+                <tr>
+                    <td>{{ l.nome }}</td>
+                    <td>{{ l.hemocentro }}</td>
+                    <td>{{ l.endereco or '—' }}</td>
+                    <td>{{ l.cidade }}/{{ l.uf }}</td>
+                    <td>{{ status_local('ATIVO' if l.ativo else 'INATIVO') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="estado-vazio">
+        <p>Nenhum local cadastrado ainda.</p>
+    </div>
+    {% endif %}
+</section>
+
+{% endblock %}

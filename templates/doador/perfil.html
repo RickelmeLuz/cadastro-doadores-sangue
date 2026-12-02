@@ -1,0 +1,53 @@
+{% extends 'doador/base_doador.html' %}
+{% block titulo %}Meu perfil | ConectaVida{% endblock %}
+{% block painel %}
+
+<section class="cabecalho-pagina">
+    <div>
+        <span class="identificador-pagina">Perfil</span>
+        <h1>Meu perfil</h1>
+        <p>Seus dados de cadastro.</p>
+    </div>
+</section>
+
+<section class="cartao perfil-topo">
+    <div class="tipo-destaque" role="img" aria-label="Tipo sanguíneo: {{ doador.tipo_sanguineo or 'a confirmar' }}">
+        {{ doador.tipo_sanguineo or '?' }}
+    </div>
+    <div>
+        <h2 class="titulo-card">{{ doador.nome }}</h2>
+        {% if doador.tipo_sanguineo %}
+        <p class="texto-secundario">Tipo sanguíneo registrado: {{ doador.tipo_sanguineo }}.</p>
+        {% else %}
+        <p class="texto-secundario">O tipo sanguíneo poderá ser registrado ou confirmado posteriormente no local de coleta.</p>
+        {% endif %}
+    </div>
+</section>
+
+<section class="cartao">
+    <h2 class="titulo-card">Dados pessoais</h2>
+    <dl class="detalhes">
+        <div><dt>Nome completo</dt><dd>{{ doador.nome }}</dd></div>
+        <div><dt>CPF</dt><dd>{{ doador.cpf }}</dd></div>
+        <div><dt>Data de nascimento</dt><dd>{{ doador.data_nascimento }}</dd></div>
+        <div><dt>Sexo</dt><dd>{{ {'M': 'Masculino', 'F': 'Feminino'}.get(doador.sexo, doador.sexo) }}</dd></div>
+        <div><dt>Cidade/UF</dt><dd>{{ doador.cidade }}/{{ doador.uf }}</dd></div>
+        <div><dt>Cadastro criado em</dt><dd>{{ doador.criado_em }}</dd></div>
+    </dl>
+</section>
+
+<section class="cartao">
+    <h2 class="titulo-card">Contato e notificações</h2>
+    <dl class="detalhes">
+        <div><dt>E-mail</dt><dd>{{ doador.email }}</dd></div>
+        <div><dt>WhatsApp</dt><dd>{{ doador.whatsapp }}</dd></div>
+        <div><dt>Canal preferido</dt><dd>{{ doador.canal_preferido }}</dd></div>
+        <div><dt>Aceita notificações</dt><dd>{{ 'Sim' if doador.aceita_notificacoes else 'Não' }}</dd></div>
+        <div><dt>Origem do cadastro</dt><dd>{{ doador.origem_cadastro }}</dd></div>
+    </dl>
+    <div class="botoes margem-topo">
+        <button class="botao" type="button" disabled>Editar perfil (em breve)</button>
+    </div>
+</section>
+
+{% endblock %}

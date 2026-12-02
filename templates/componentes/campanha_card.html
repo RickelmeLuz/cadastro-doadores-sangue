@@ -1,4 +1,5 @@
 {# Componente: cartão de campanha. Espera a variável "campanha". #}
+{# Se "modo_doador" for verdadeiro, mostra o botão de inscrição. #}
 {% from 'componentes/status.html' import status_campanha %}
 <article class="cartao">
     <div class="card-topo">
@@ -28,7 +29,17 @@
     <div class="card-acoes">
         <a class="botao secundario" href="{{ url_for('site.campanha_detalhe', id_campanha=campanha.id) }}">Ver campanha</a>
         {% if campanha.status in ['ATIVA', 'APROVADA'] %}
-        <a class="botao primario" href="{{ url_for('site.autocadastro') }}">Tenho interesse</a>
+            {% if modo_doador %}
+                {% if campanha.id in ids_inscritas %}
+                <span class="status status-sucesso">Inscrito</span>
+                {% else %}
+                <form method="post" action="{{ url_for('site.doador_inscrever', id_campanha=campanha.id) }}">
+                    <button class="botao primario" type="submit">Inscrever-me</button>
+                </form>
+                {% endif %}
+            {% else %}
+            <a class="botao primario" href="{{ url_for('site.autocadastro') }}">Tenho interesse</a>
+            {% endif %}
         {% endif %}
     </div>
 </article>

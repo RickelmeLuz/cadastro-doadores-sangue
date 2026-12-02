@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block titulo %}Nova campanha | Administração{% endblock %}
+{% block conteudo %}
+
+<section class="cartao caixa-formulario">
+    <div class="cabecalho-pagina">
+        <div>
+            <span class="identificador-pagina">Administração</span>
+            <h1>Nova campanha</h1>
+            <p>Os campos com <span class="obrigatorio">*</span> são obrigatórios.</p>
+        </div>
+    </div>
+
+    <form method="post" class="grade-formulario">
+
+        <div class="campo-largo">
+            <label for="titulo">Título <span class="obrigatorio">*</span></label>
+            <input id="titulo" name="titulo" maxlength="150" value="{{ valores.titulo or '' }}" required>
+        </div>
+
+        <div class="campo-largo">
+            <label for="descricao">Descrição</label>
+            <textarea id="descricao" name="descricao" rows="3">{{ valores.descricao or '' }}</textarea>
+        </div>
+
+        <div>
+            <label for="id_estabelecimento">Estabelecimento parceiro <span class="obrigatorio">*</span></label>
+            <select id="id_estabelecimento" name="id_estabelecimento" required>
+                <option value="">Selecione</option>
+                {% for p in parceiros %}
+                <option value="{{ p.id_estabelecimento }}" {% if valores.id_estabelecimento == p.id_estabelecimento|string %}selected{% endif %}>{{ p.nome_fantasia }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label for="status">Situação <span class="obrigatorio">*</span></label>
+            <select id="status" name="status" required>
+                {% for valor, rotulo in status_lista %}
+                <option value="{{ valor }}" {% if valores.status == valor %}selected{% endif %}>{{ rotulo }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label for="tipo_beneficio">Tipo de benefício <span class="obrigatorio">*</span></label>
+            <select id="tipo_beneficio" name="tipo_beneficio" required>
+                <option value="">Selecione</option>
+                {% for valor, rotulo in tipos_beneficio %}
+                <option value="{{ valor }}" {% if valores.tipo_beneficio == valor %}selected{% endif %}>{{ rotulo }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label for="valor_beneficio">Valor do benefício</label>
+            <input id="valor_beneficio" name="valor_beneficio" inputmode="decimal" placeholder="Ex.: 10,00" value="{{ valores.valor_beneficio or '' }}">
+        </div>
+
+        <div>
+            <label for="data_inicio_doacao">Início da campanha <span class="obrigatorio">*</span></label>
+            <input id="data_inicio_doacao" name="data_inicio_doacao" type="date" value="{{ valores.data_inicio_doacao or '' }}" required>
+        </div>
+
+        <div>
+            <label for="data_fim_doacao">Fim da campanha <span class="obrigatorio">*</span></label>
+            <input id="data_fim_doacao" name="data_fim_doacao" type="date" value="{{ valores.data_fim_doacao or '' }}" required>
+        </div>
+
+        <div>
+            <label for="validade_voucher_inicio">Início da validade do voucher <span class="obrigatorio">*</span></label>
+            <input id="validade_voucher_inicio" name="validade_voucher_inicio" type="date" value="{{ valores.validade_voucher_inicio or '' }}" required>
+        </div>
+
+        <div>
+            <label for="validade_voucher_fim">Fim da validade do voucher <span class="obrigatorio">*</span></label>
+            <input id="validade_voucher_fim" name="validade_voucher_fim" type="date" value="{{ valores.validade_voucher_fim or '' }}" required>
+        </div>
+
+        <fieldset class="campo-largo grupo-opcoes">
+            <legend>Hemocentros participantes <span class="obrigatorio">*</span></legend>
+            {% for h in hemocentros %}
+            <label class="consentimento">
+                <input type="checkbox" name="hemocentros" value="{{ h.id_hemocentro }}" {% if h.id_hemocentro|string in valores.hemocentros %}checked{% endif %}>
+                {{ h.nome }}
+            </label>
+            {% else %}
+            <p class="texto-secundario">Nenhum hemocentro ativo cadastrado.</p>
+            {% endfor %}
+        </fieldset>
+
+        <div class="campo-largo botoes">
+            <button class="botao primario" type="submit">Salvar campanha</button>
+            <a class="botao claro" href="{{ url_for('site.admin_campanhas') }}">Cancelar</a>
+        </div>
+    </form>
+</section>
+
+{% endblock %}

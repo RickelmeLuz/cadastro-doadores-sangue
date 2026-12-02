@@ -1,0 +1,34 @@
+{% extends 'doador/base_doador.html' %}
+{% block titulo %}Notificações | ConectaVida{% endblock %}
+{% block painel %}
+
+<section class="cabecalho-pagina">
+    <div>
+        <span class="identificador-pagina">Avisos</span>
+        <h1>Notificações</h1>
+        <p>Mensagens para você não perder prazos.</p>
+    </div>
+</section>
+
+<div class="alerta aviso">
+    O envio por e-mail e WhatsApp ainda é simulado. As mensagens abaixo são exemplos.
+</div>
+
+<section class="cartao">
+    <ul class="lista-notificacoes">
+        {% for n in notificacoes %}
+        <li class="notificacao{% if not n.lida %} nao-lida{% endif %}">
+            <div class="card-topo">
+                <span class="etiqueta">{{ n.canal }}</span>
+                <span class="status {{ 'status-neutro' if n.lida else 'status-alerta' }}">{{ 'Lida' if n.lida else 'Não lida' }}</span>
+            </div>
+            <p>{{ n.mensagem }}</p>
+            <span class="texto-secundario">Enviada em {{ n.enviada_em }}</span>
+        </li>
+        {% else %}
+        <li class="estado-vazio">Nenhuma notificação.</li>
+        {% endfor %}
+    </ul>
+</section>
+
+{% endblock %}

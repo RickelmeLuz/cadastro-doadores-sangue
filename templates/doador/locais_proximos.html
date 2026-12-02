@@ -1,0 +1,19 @@
+{% extends 'doador/base_doador.html' %}
+{% block titulo %}Locais próximos | ConectaVida{% endblock %}
+{% block painel %}
+
+<section class="cabecalho-pagina">
+    <div>
+        <span class="identificador-pagina">Onde doar</span>
+        <h1>Locais próximos</h1>
+        <p>Locais de coleta, começando pela sua cidade ({{ doador.cidade }}/{{ doador.uf }}).</p>
+    </div>
+</section>
+
+<div class="grade-cartoes">
+    {% for local in locais %}
+    {% include 'componentes/local_card.html' %}
+    {% endfor %}
+</div>
+
+{% endblock %}

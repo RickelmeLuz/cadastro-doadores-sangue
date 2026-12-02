@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% from 'componentes/status.html' import status_local %}
-{% block titulo %}{{ local.nome }} | DoaSangue{% endblock %}
+{% block titulo %}{{ local.nome }} | ConectaVida{% endblock %}
 {% block conteudo %}
 
 <section class="cartao">
@@ -21,7 +21,7 @@
 
     {% if local.status == 'ATIVO' %}
     <div class="botoes margem-topo">
-        <a class="botao primario" href="{{ url_for('login') }}">Agendar</a>
+        <a class="botao primario" href="{{ url_for('site.doador_login') }}">Agendar</a>
     </div>
     {% endif %}
 

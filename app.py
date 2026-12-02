@@ -111,7 +111,7 @@ def listar_doadores():
     nome = limpar_texto(request.args.get('nome'))
     tipo = request.args.get('tipo_sanguineo', '')
     cidade = limpar_texto(request.args.get('cidade'))
-    sql = 'SELECT * FROM doadores WHERE 1=1'
+    sql = 'SELECT * FROM doador WHERE 1=1'
     parametros = []
     if nome:
         sql += ' AND nome LIKE %s'
@@ -151,7 +151,7 @@ def novo_doador():
                 tipos=TIPOS_SANGUINEOS, titulo='Novo doador'
             )
         sql = '''
-            INSERT INTO doadores
+            INSERT INTO doador
             (nome, data_nascimento, tipo_sanguineo, telefone,
              email, cidade, estado, ultima_doacao, consentimento)
             VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
@@ -181,7 +181,7 @@ def detalhes_doador(id_doador):
     conexao = obter_conexao()
     cursor = conexao.cursor(dictionary=True)
     cursor.execute(
-        'SELECT * FROM doadores WHERE id_doador = %s',
+        'SELECT * FROM doador WHERE id_doador = %s',
         (id_doador,)
     )
     doador = cursor.fetchone()
@@ -208,7 +208,7 @@ def editar_doador(id_doador):
                 tipos=TIPOS_SANGUINEOS, titulo='Editar doador'
             )
         sql = '''
-            UPDATE doadores SET
+            UPDATE doador SET
                 nome=%s, data_nascimento=%s, tipo_sanguineo=%s,
                 telefone=%s, email=%s, cidade=%s, estado=%s,
                 ultima_doacao=%s, consentimento=%s
@@ -229,7 +229,7 @@ def editar_doador(id_doador):
         return redirect(url_for('detalhes_doador', id_doador=id_doador))
     conexao = obter_conexao()
     cursor = conexao.cursor(dictionary=True)
-    cursor.execute('SELECT * FROM doadores WHERE id_doador = %s', (id_doador,))
+    cursor.execute('SELECT * FROM doador WHERE id_doador = %s', (id_doador,))
     doador = cursor.fetchone()
     cursor.close()
     conexao.close()
@@ -247,7 +247,7 @@ def editar_doador(id_doador):
 def excluir_doador(id_doador):
     conexao = obter_conexao()
     cursor = conexao.cursor()
-    cursor.execute('DELETE FROM doadores WHERE id_doador = %s', (id_doador,))
+    cursor.execute('DELETE FROM doador WHERE id_doador = %s', (id_doador,))
     conexao.commit()
     excluidos = cursor.rowcount
     cursor.close()
@@ -268,4 +268,6 @@ def erro_banco(erro):
 
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    porta = int(os.getenv('PORT', '5000'))
+    debug = os.getenv('FLASK_DEBUG', 'false').strip().lower() in ('1', 'true', 'yes', 'on')
+    app.run(host='0.0.0.0', port=porta, debug=debug)

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block navegacao %}
+<nav class="navegacao" aria-label="Principal">
+    <span class="usuario">Olá, {{ doador.nome.split(' ')[0] }}</span>
+    <a href="{{ url_for('site.inicio') }}">Site</a>
+    <a class="sair" href="{{ url_for('site.doador_logout') }}">Sair</a>
+</nav>
+{% endblock %}
+
+{% block conteudo %}
+<div class="area-doador">
+
+    <aside class="menu-lateral" aria-label="Menu do doador">
+        <p class="menu-titulo">Área do doador</p>
+        {% set itens = [
+            ('site.doador_painel', 'Painel'),
+            ('site.doador_perfil', 'Meu perfil'),
+            ('site.doador_doacoes', 'Minhas doações'),
+            ('site.doador_campanhas', 'Minhas campanhas'),
+            ('site.doador_campanhas_disponiveis', 'Campanhas disponíveis'),
+            ('site.doador_locais', 'Locais próximos'),
+            ('site.doador_vouchers', 'Meus vouchers'),
+            ('site.doador_notificacoes', 'Notificações')
+        ] %}
+        <ul>
+            {% for endpoint, rotulo in itens %}
+            <li>
+                <a href="{{ url_for(endpoint) }}"
+                   {% if request.endpoint == endpoint %}class="ativo" aria-current="page"{% endif %}>{{ rotulo }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </aside>
+
+    <div class="painel">
+        <div class="alerta aviso">
+            Visualização de demonstração. Os dados abaixo são fictícios e ainda não vêm do banco de dados.
+        </div>
+        {% block painel %}{% endblock %}
+    </div>
+
+</div>
+{% endblock %}

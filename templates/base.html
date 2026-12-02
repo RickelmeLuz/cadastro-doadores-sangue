@@ -7,7 +7,7 @@
 
     <title>
         {% block titulo %}
-        Doadores de Sangue
+        ConectaVida
         {% endblock %}
     </title>
 
@@ -29,7 +29,7 @@
                         <path d="M12 2.5C12 2.5 5 10 5 14.5a7 7 0 0014 0C19 10 12 2.5 12 2.5z" fill="currentColor" />
                     </svg>
                 </span>
-                <span><span class="marca-doa">Doa</span>Sangue</span>
+                <span><span class="marca-doa">Conecta</span>Vida</span>
             </a>
 
             {% block navegacao %}
@@ -47,6 +47,14 @@
 
                 <a href="{{ url_for('novo_doador') }}">
                     Novo cadastro
+                </a>
+
+                <a href="{{ url_for('site.admin_campanhas') }}">
+                    Campanhas
+                </a>
+
+                <a href="{{ url_for('site.admin_locais') }}">
+                    Locais
                 </a>
 
                 <a class="sair" href="{{ url_for('logout') }}">
@@ -68,10 +76,10 @@
                 </a>
 
                 <a href="{{ url_for('site.autocadastro') }}">
-                    Autocadastro
+                    Cadastre-se
                 </a>
 
-                <a class="sair" href="{{ url_for('login') }}">
+                <a class="sair" href="{{ url_for('site.doador_login') }}">
                     Entrar
                 </a>
 
@@ -122,7 +130,7 @@
     <footer class="rodape">
         {% block rodape %}
         <p>
-            <strong>DoaSangue</strong> · Cadastro de Doadores de Sangue
+            <strong>ConectaVida</strong> · Cadastro de Doadores de Sangue
         </p>
         <p class="rodape-aviso">
             A aptidão definitiva para a doação depende da triagem realizada pelo serviço de saúde.

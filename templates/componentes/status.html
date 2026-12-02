@@ -15,3 +15,23 @@
 {% macro status_local(valor) %}
 <span class="status {{ 'status-sucesso' if valor == 'ATIVO' else 'status-neutro' }}">{{ valor }}</span>
 {% endmacro %}
+
+{# Os valores abaixo são exemplos. Ajustar aos enums reais do banco. #}
+{% macro status_doacao(valor) %}
+{% set classes = {
+    'CONCLUIDA': 'status-sucesso',
+    'AGENDADA': 'status-alerta',
+    'RECUSADA': 'status-erro',
+    'CANCELADA': 'status-neutro'
+} %}
+<span class="status {{ classes.get(valor, 'status-neutro') }}">{{ valor }}</span>
+{% endmacro %}
+
+{% macro status_voucher(valor) %}
+{% set classes = {
+    'DISPONIVEL': 'status-sucesso',
+    'RESGATADO': 'status-neutro',
+    'EXPIRADO': 'status-erro'
+} %}
+<span class="status {{ classes.get(valor, 'status-neutro') }}">{{ valor }}</span>
+{% endmacro %}

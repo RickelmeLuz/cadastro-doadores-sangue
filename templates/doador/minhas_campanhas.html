@@ -1,0 +1,27 @@
+{% extends 'doador/base_doador.html' %}
+{% block titulo %}Minhas campanhas | ConectaVida{% endblock %}
+{% block painel %}
+
+<section class="cabecalho-pagina">
+    <div>
+        <span class="identificador-pagina">Campanhas</span>
+        <h1>Minhas campanhas</h1>
+        <p>Campanhas em que você está inscrito.</p>
+    </div>
+</section>
+
+{% if inscritas %}
+<div class="grade-cartoes">
+    {% for item in inscritas %}
+    {% set campanha = item.campanha %}
+    {% include 'componentes/campanha_card.html' %}
+    {% endfor %}
+</div>
+{% else %}
+<section class="cartao estado-vazio">
+    <p>Você ainda não está inscrito em nenhuma campanha.</p>
+    <a class="botao primario" href="{{ url_for('site.doador_campanhas_disponiveis') }}">Ver campanhas disponíveis</a>
+</section>
+{% endif %}
+
+{% endblock %}
