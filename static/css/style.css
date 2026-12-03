@@ -833,3 +833,4 @@ dd {
 .grupo-opcoes { border: 1px solid #cccccc; border-radius: 8px; padding: 12px 16px; margin: 0; }
 .grupo-opcoes legend { font-weight: 600; padding: 0 6px; }
 .caixa-formulario select, .caixa-formulario textarea { width: 100%; font: inherit; padding: 9px 10px; border: 1px solid #bbbbbb; border-radius: 8px; background: #ffffff; }
+.painel .caixa-formulario { max-width: none; margin: 0; }

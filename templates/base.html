@@ -41,22 +41,6 @@
                     Olá, {{ session.get('admin_nome') }}
                 </span>
 
-                <a href="{{ url_for('listar_doadores') }}">
-                    Doadores
-                </a>
-
-                <a href="{{ url_for('novo_doador') }}">
-                    Novo cadastro
-                </a>
-
-                <a href="{{ url_for('site.admin_campanhas') }}">
-                    Campanhas
-                </a>
-
-                <a href="{{ url_for('site.admin_locais') }}">
-                    Locais
-                </a>
-
                 <a class="sair" href="{{ url_for('logout') }}">
                     Sair
                 </a>
