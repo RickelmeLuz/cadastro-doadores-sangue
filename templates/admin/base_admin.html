@@ -10,13 +10,13 @@
 {% block conteudo %}
 <div class="area-doador">
 
-    <aside class="menu-lateral" aria-label="Menu da administração">
-        <p class="menu-titulo">Administração</p>
+    <aside class="menu-lateral" aria-label="Área do administrador">
+        <p class="menu-titulo">Área do administrador</p>
         {% set itens = [
-            ('listar_doadores', 'Doadores'),
-            ('novo_doador', 'Novo cadastro'),
-            ('site.admin_campanhas', 'Campanhas'),
-            ('site.admin_locais', 'Locais')
+            ('site.admin_campanhas', 'Campanhas cadastradas'),
+            ('site.admin_locais', 'Locais cadastrados'),
+            ('site.admin_campanha_nova', 'Cadastrar campanhas'),
+            ('site.admin_local_novo', 'Cadastrar locais')
         ] %}
         <ul>
             {% for endpoint, rotulo in itens %}
